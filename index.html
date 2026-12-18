@@ -1024,5 +1024,5 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
   }
 })();
 </script>
-<script>(function(){function playHero(){var v=document.getElementById('heroVid');if(!v)return;v.muted=true;v.setAttribute('muted','');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}window.addEventListener('load',function(){playHero();setTimeout(playHero,800);setTimeout(playHero,2000);});document.addEventListener('visibilitychange',function(){if(!document.hidden)playHero();});})();</script></body>
+<script>(function(){function playHero(){var v=document.getElementById('heroVid');if(!v)return;v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');if(!v.getAttribute('poster'))v.setAttribute('poster','hero-poster.jpg');var s=v.querySelector('source');if(s&&s.getAttribute('src')!=='hero-video.mp4'){s.setAttribute('src','hero-video.mp4');v.load();}if(!s&&!v.getAttribute('src')){v.setAttribute('src','hero-video.mp4');v.load();}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}function go(){playHero();setTimeout(playHero,800);setTimeout(playHero,2000);setTimeout(playHero,4000);}if(document.readyState==='complete')go();else window.addEventListener('load',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)playHero();});})();</script></body>
 </html>
