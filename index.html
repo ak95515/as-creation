@@ -268,7 +268,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
 
 <!-- Hero -->
 <div id="top" style="position: relative; min-height: 100vh; min-height: 100svh; background: #111111; overflow: hidden; display: flex; flex-direction: column">
-<video id="heroVid" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="hero-poster.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><source src="hero-video.mp4" type="video/mp4"></video>
+<video id="heroVid" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="hero-poster.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><source src="hero-video-fixed.mp4" type="video/mp4"></video>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 38%, rgba(0,0,0,0.78) 100%); pointer-events: none"></div>
 
 <div style="position: relative; flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column">
@@ -1024,5 +1024,5 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
   }
 })();
 </script>
-<script>(function(){function playHero(){var v=document.getElementById('heroVid');if(!v)return;v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');if(!v.getAttribute('poster'))v.setAttribute('poster','hero-poster.jpg');var s=v.querySelector('source');if(s&&s.getAttribute('src')!=='hero-video.mp4'){s.setAttribute('src','hero-video.mp4');v.load();}if(!s&&!v.getAttribute('src')){v.setAttribute('src','hero-video.mp4');v.load();}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}function go(){playHero();setTimeout(playHero,800);setTimeout(playHero,2000);setTimeout(playHero,4000);}if(document.readyState==='complete')go();else window.addEventListener('load',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)playHero();});})();</script></body>
+<script>(function(){function playHero(){var v=document.getElementById('heroVid');if(!v)return;v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');if(!v.getAttribute('poster'))v.setAttribute('poster','hero-poster.jpg');var s=v.querySelector('source');if(s&&s.getAttribute('src')!=='hero-video-fixed.mp4'){s.setAttribute('src','hero-video-fixed.mp4');v.load();}if(!s&&!v.getAttribute('src')){v.setAttribute('src','hero-video-fixed.mp4');v.load();}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}function go(){playHero();setTimeout(playHero,800);setTimeout(playHero,2000);setTimeout(playHero,4000);}if(document.readyState==='complete')go();else window.addEventListener('load',go);document.addEventListener('visibilitychange',function(){if(!document.hidden)playHero();});})();</script></body>
 </html>
