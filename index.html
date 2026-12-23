@@ -184,7 +184,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #111111;outline-offset:3p
 <div class="ai-wrap" id="aiWrap">
 <button type="button" class="ai-bubble" id="aiBubble" aria-label="AS Minutes welcome message. Tap to chat with AS Minutes">
 <span id="aiBubbleText"></span>
-<span class="ai-bubble-hint">Tap panna chat pannalam</span>
+<span class="ai-bubble-hint">Tap to chat</span>
 </button>
 <button type="button" class="ai-btn" id="aiBtn" aria-label="Chat with AS Minutes, AS Creation personal AI" aria-expanded="false" aria-controls="aiPanel">
 <span class="ai-bob"><svg viewBox="0 0 124 136" aria-hidden="true" style="width:100%;height:auto;display:block">
@@ -245,20 +245,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #111111;outline-offset:3p
 </button>
 </div>
 <div class="ai-msgs" id="aiMsgs" aria-live="polite" aria-label="Chat messages">
-<div class="ai-msg bot"><div class="ai-text">Vanakkam! Welcome to AS Creation! Naan AS Minutes. Enna help venum?
+<div class="ai-msg bot"><div class="ai-text">Hello! Welcome to AS Creation! I am AS Minutes. How can I help you?
 
-Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil, English, Tanglish, moonulayum pesuven!</div></div>
+Ask me about services, pricing, how to order, or contact details.</div></div>
 </div>
 <div class="ai-foot">
 <div class="ai-chips">
-<button type="button" class="ai-chip" data-q="Services enna?">Services enna?</button>
-<button type="button" class="ai-chip" data-q="Price evlo?">Price evlo?</button>
-<button type="button" class="ai-chip" data-q="Epdi order pannanum?">Epdi order pannanum?</button>
+<button type="button" class="ai-chip" data-q="What services do you offer?">Services</button>
+<button type="button" class="ai-chip" data-q="What is the price?">Pricing</button>
+<button type="button" class="ai-chip" data-q="How do I order?">How to order</button>
 <button type="button" class="ai-chip" data-q="Contact details">Contact details</button>
 </div>
 <form class="ai-form" id="aiForm">
 <label for="aiInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Ask AS Minutes a question</label>
-<input class="ai-input" id="aiInput" type="text" autocomplete="off" maxlength="500" placeholder="Kelunga… / Ask me anything">
+<input class="ai-input" id="aiInput" type="text" autocomplete="off" maxlength="500" placeholder="Ask me anything">
 <button type="submit" class="ai-send" id="aiSend" aria-label="Send message">
 <svg viewBox="0 0 24 24" aria-hidden="true" style="width:21px;height:21px"><path d="M4 12 L20 4 L14.5 20 L11 13.5 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M11 13.5 L20 4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>
 </button>
@@ -551,7 +551,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
   if (!btn || !panel || !msgs || !form || !input) return;
 
   var WA_BASE = 'https://wa.me/919014464923?text=';
-  var WELCOME = 'Vanakkam! Welcome to AS Creation! Naan AS Minutes. Enna help venum?';
+  var WELCOME = 'Hello! Welcome to AS Creation! I am AS Minutes. How can I help you?';
   var isOpen = false;
   var welcomeTimers = [];
   var typeTimer = null;
@@ -586,7 +586,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
     if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
     if (bubble) bubble.classList.remove('show');
     if (wrap) { wrap.classList.add('walk-in'); wrap.classList.remove('talking', 'bubble-open', 'walking'); }
-    if (label) label.textContent = 'Pesalama? Chat';
+    if (label) label.textContent = 'Chat with me';
   }
   function stopSpeech() {
     if (wrap) wrap.classList.remove('talking');
@@ -607,7 +607,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
       var pickVoice = null;
       var i;
       for (i = 0; i < voices.length; i++) {
-        if (/^(ta|en[-_]IN)/i.test(voices[i].lang) && female.test(voices[i].name)) { pickVoice = voices[i]; break; }
+        if (/^en[-_]IN/i.test(voices[i].lang) && female.test(voices[i].name)) { pickVoice = voices[i]; break; }
       }
       if (!pickVoice) {
         for (i = 0; i < voices.length; i++) {
@@ -616,7 +616,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
       }
       if (!pickVoice) {
         for (i = 0; i < voices.length; i++) {
-          if (/^(ta|en[-_]IN)/i.test(voices[i].lang)) { pickVoice = voices[i]; break; }
+          if (/^en/i.test(voices[i].lang)) { pickVoice = voices[i]; break; }
         }
       }
       if (pickVoice) {
@@ -647,7 +647,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
       if (bubble) bubble.classList.add('show');
       if (!bubbleText) return;
       var bubbleMsg = window.innerWidth <= 560
-        ? 'Vanakkam! Welcome! Naan AS Minutes.'
+        ? 'Hello! Welcome! I am AS Minutes.'
         : WELCOME;
       if (reduced) {
         bubbleText.textContent = bubbleMsg;
@@ -763,7 +763,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
     chip.addEventListener('click', function () { ask(chip.getAttribute('data-q')); });
   });
 
-  /* ---------- AS Minutes brain: Tamil, English and Tanglish ---------- */
+  /* ---------- AS Minutes brain: English only ---------- */
   function norm(s) {
     return s.toLowerCase().replace(/[?!.,;:'"()\[\]{}<>\/\\|@#$%^&*_+=~`-]+/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -781,7 +781,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
     return 'en';
   }
   function pick(lang, en, tg, ta) {
-    return lang === 'ta' ? ta : (lang === 'tg' ? tg : en);
+    return en; /* English only, as sir asked */
   }
   function waAction(lang, prefill) {
     return {
@@ -868,7 +868,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
           'AS Creation is a creative studio in Chennai, Tamil Nadu. For the exact studio address or a visit, message Akash on WhatsApp and he will guide you.',
           'AS Creation Chennai, Tamil Nadu-la irukura creative studio. Exact studio address illa visit panna, Akash kitta WhatsApp-la kelunga, avar guide pannuvaru.',
           'AS Creation Chennai, Tamil Nadu-இல் உள்ள creative studio. சரியான studio முகவரி அல்லது visit செய்ய, Akash-இடம் WhatsApp-இல் கேளுங்கள், அவர் வழிகாட்டுவார்.'),
-        actions: [waAction(lang, 'Hello AS Creation, unga studio enga iruku? Exact address sollunga.')]
+        actions: [waAction(lang, 'Hello AS Creation, where is your studio? Please share the exact address.')]
       };
     }
 
@@ -895,7 +895,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
           'Studio timings are not listed on this website. Message Akash on WhatsApp and he will reply with the best time to talk.',
           'Studio timings indha website-la list pannala. Akash kitta WhatsApp-la message pannunga, pesa sariyana neram avar solluvaru.',
           'Studio நேரங்கள் இந்த website-இல் பட்டியலிடப்படவில்லை. Akash-இடம் WhatsApp-இல் message செய்யுங்கள், பேச சரியான நேரத்தை அவர் சொல்வார்.'),
-        actions: [waAction(lang, 'Hello AS Creation, unga studio timings enna?')]
+        actions: [waAction(lang, 'Hello AS Creation, what are your studio timings?')]
       };
     }
 
@@ -919,7 +919,7 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
           (name ? name + ' pricing' : 'Pricing') + ' depends on the work — size, quantity, style and your date all matter, so there is no single fixed rate I can quote here. Tell us what you need, and Akash will give you an exact quote on WhatsApp.',
           (name ? name + ' price' : 'Price') + ' work-a poruthu maarum — size, quantity, style, date ellame mukkiyam, adhanaala inga oru fixed rate solla mudiyadhu. Ungalukku enna venum-nu sollunga, Akash WhatsApp-la exact quote tharuvaru.',
           (name ? name + ' விலை' : 'விலை') + ' வேலையைப் பொறுத்து மாறும் — size, quantity, style, தேதி எல்லாமே முக்கியம், அதனால் இங்கே ஒரு fixed rate சொல்ல முடியாது. உங்களுக்கு என்ன வேண்டும் என்று சொல்லுங்கள், Akash WhatsApp-இல் சரியான quote தருவார்.'),
-        actions: [waAction(lang, 'Hello AS Creation, enakku price details venum. En question: ' + raw)]
+        actions: [waAction(lang, 'Hello AS Creation, I need price details. My question: ' + raw)]
       };
     }
 
@@ -959,13 +959,13 @@ Services, price, order panra vidham, contact — edhu venumnaalum kelunga. Tamil
           'Work samples are not listed on this page yet. Ask Akash on WhatsApp and he can share relevant samples for the kind of work you need.',
           'Work samples indha page-la innum list pannala. Akash kitta WhatsApp-la kelunga, ungalukku thevaiyana work-ku sariyana samples avar share pannuvaru.',
           'Work samples இந்த page-இல் இன்னும் பட்டியலிடப்படவில்லை. Akash-இடம் WhatsApp-இல் கேளுங்கள், உங்களுக்குத் தேவையான வேலைக்கு சரியான samples அவர் share செய்வார்.'),
-        actions: [waAction(lang, 'Hello AS Creation, unga work samples paaralam-a? ' + raw)]
+        actions: [waAction(lang, 'Hello AS Creation, can I see work samples? ' + raw)]
       };
     }
 
     if (has(t, ['pesuviya', 'language', 'mozhi', 'மொழி']) || hasExact(t, ['tamil', 'english', 'tanglish'])) {
       return { text: pick(lang,
-        'I can chat in Tamil, English and Tanglish — use whichever is comfortable for you.',
+        'I chat in English. Ask me about AS Creation services, pricing, ordering, or contact details.',
         'Naan Tamil, English, Tanglish moonulayum pesuven — ungalukku edhu easy-yo adhulaye kelunga!',
         'நான் தமிழ், English, Tanglish மூன்றிலும் பேசுவேன் — உங்களுக்கு எது எளிதோ அதிலேயே கேளுங்கள்!') };
     }
